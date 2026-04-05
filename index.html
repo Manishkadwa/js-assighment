@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Task Manager</h1>
+
+        <!-- Productivity Score -->
+        <div class="score-box">
+            <span class="score-percentage" id="scorePercentage">0%</span>
+            <span class="score-status" id="scoreStatus">Poor</span>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">Total Tasks</div>
+                <div class="stat-value" id="totalTasks">0</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Completed</div>
+                <div class="stat-value" id="completedTasks">0</div>
+            </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="form-section">
+            <h2>Add New Task</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <input type="text" id="taskTitle" placeholder="Enter task title..." required>
+                </div>
+                <div class="form-row">
+                    <select id="taskPriority" required>
+                        <option value="">Select Priority</option>
+                        <option value="high">High Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+                    <button type="submit" class="btn-add">Add Task</button>
+                </div>
+                <div class="loading" id="loading">Saving task…</div>
+            </form>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-filter">
+            <input type="text" id="searchInput" placeholder="🔍 Search tasks...">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="high">High</button>
+                <button class="filter-btn" data-filter="medium">Medium</button>
+                <button class="filter-btn" data-filter="low">Low</button>
+            </div>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="tasks-section">
+            <h2>Tasks</h2>
+            <div id="tasksList">
+                <div class="empty-message">No tasks yet. Add one to get started!</div>
+            </div>
+        </div>
+
+        <!-- Export Button -->
+        <button class="export-btn" id="exportBtn">📥 Export Tasks as JSON</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
